@@ -11,7 +11,7 @@ export const Contacts = () => {
 	const [time, setTime] = useState("");
 
 	useEffect(() => {
-		const interval = setInterval(() => {
+		const updateTime = () => {
 			const moscowTime = new Intl.DateTimeFormat("en-GB", {
 				timeZone: "Europe/Moscow",
 				hour: "2-digit",
@@ -19,7 +19,9 @@ export const Contacts = () => {
 				second: "2-digit",
 			}).format(new Date());
 			setTime(`${moscowTime} MSK`);
-		}, 1000);
+		};
+		updateTime();
+		const interval = setInterval(updateTime, 1000);
 		return () => clearInterval(interval);
 	}, []);
 
@@ -39,8 +41,8 @@ export const Contacts = () => {
 				</div>
 
 				<div className="hidden md:flex flex-col items-start md:items-end gap-2 font-inter text-sm font-bold tracking-widest uppercase">
-					<span className="text-ink-500 mb-2">{t("contacts.localTime")}</span>
-					<span className="bg-ink-100 px-4 py-2 rounded-full tabular-nums min-w-30 text-center">
+					<span className="text-wash-200 mb-2">{t("contacts.localTime")}</span>
+					<span className="bg-paper-200 text-ink-900 px-4 py-2 rounded-full tabular-nums min-w-30 text-center">
 						{time || t("contacts.loading")}
 					</span>
 				</div>
@@ -51,7 +53,7 @@ export const Contacts = () => {
 				<PokeballButton />
 			</div>
 
-			<div className="flex flex-col md:flex-row justify-between items-end border-t border-ink-200 pt-8 gap-6">
+			<div className="flex flex-col md:flex-row justify-between items-end border-t border-paper-300 pt-8 gap-6">
 				<div className="flex flex-wrap gap-6 font-inter text-sm font-bold tracking-widest uppercase">
 					{SOCIAL_LINKS.map((social) => (
 						<a
@@ -71,7 +73,7 @@ export const Contacts = () => {
 					))}
 				</div>
 
-				<div className="font-inter text-[0.6rem] md:text-xs font-semibold tracking-widest text-ink-400 uppercase">
+				<div className="font-inter text-[0.6rem] md:text-xs font-semibold tracking-widest text-wash-200 uppercase">
 					© {new Date().getFullYear()} {t("contacts.copyright")}
 				</div>
 			</div>

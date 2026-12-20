@@ -9,6 +9,7 @@ import {
 } from "motion/react";
 import Image from "next/image";
 import type React from "react";
+import { useRef } from "react";
 import { useInView } from "react-intersection-observer";
 import { useLanguage } from "@/context/LanguageContext";
 import { AboutInfo } from "./components/AboutInfo";
@@ -73,8 +74,12 @@ export const AboutMe = () => {
 		threshold: 0.3,
 	});
 
-	const { scrollYProgress } = useScroll();
-	const y = useTransform(scrollYProgress, [0, 1], [0, 100]);
+	const sectionRef = useRef<HTMLElement>(null);
+	const { scrollYProgress } = useScroll({
+		target: sectionRef,
+		offset: ["start end", "end start"],
+	});
+	const y = useTransform(scrollYProgress, [0, 1], [-24, 24]);
 	const mouseX = useMotionValue(0);
 	const mouseY = useMotionValue(0);
 	const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), {
@@ -100,6 +105,7 @@ export const AboutMe = () => {
 	return (
 		<section
 			id="about"
+			ref={sectionRef}
 			className="relative w-full min-h-screen bg-main-white text-ink-900 px-6 py-10 md:px-10 lg:px-14 xl:px-20 overflow-hidden font-inter"
 		>
 			<h3 className="text-[0.75rem] font-medium tracking-[0.15em] uppercase text-wash-200 font-inter mb-5">

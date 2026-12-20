@@ -9,11 +9,14 @@ body {
 	color: var(--color-paper-100);
 }
 
-@theme {
+@theme inline {
 	/* Fonts */
-	--font-koulen: var(--font-koulen);
-	--font-inter: var(--font-inter);
-	--font-press-start: var(--font-press-start);
+	--font-koulen: var(--font-koulen-face), var(--font-oswald), sans-serif;
+	--font-inter: var(--font-inter), sans-serif;
+	--font-press-start: var(--font-press-start), monospace;
+}
+
+@theme {
 
 	/* =========================
      INK BASE PALETTE
@@ -35,23 +38,7 @@ body {
 	--color-wash-200: #7a7a7a;
 	--color-wash-300: #525252;
 
-	/* =========================
-     ACCENTS (use VERY rarely)
-  ========================= */
-
-	/* Ink red (stamp style) */
-	--color-accent-red: #7a1c1c;
-
-	/* Indigo ink */
-	--color-accent-indigo: #1f2a44;
-
-	/* Muted gold (paper ink) */
-	--color-accent-gold: #a68a64;
-
-	/* Cold contrast */
-	--color-accent-ice: #dbe4ee;
-
-	/* Warm orange (resume accent) */
+	/* Warm orange (accent) */
 	--color-accent-orange: #c44d2b;
 
 	/* =========================
@@ -59,25 +46,7 @@ body {
   ========================= */
 
 	--color-main-dark: var(--color-ink-800);
-	--color-main-light: var(--color-ink-700);
-
 	--color-main-white: var(--color-paper-100);
-	--color-text-gray: var(--color-wash-100);
-
-	--color-text-link: var(--color-accent-indigo);
-
-	/* Font Sizes */
-	--text-headline: clamp(5rem, 20vw, 35rem);
-	--text-aboutme: clamp(1.2rem, 2vw, 1.5rem);
-
-	/* Spacing */
-	--spacing-aboutmeImg: clamp(10rem, 20vw, 30rem);
-
-	/* Letter Spacing */
-	--tracking-paragraph: -0.85px;
-
-	/* Line Height */
-	--leading-paragraph: 1.35;
 
 	/* Border Radius */
 	--radius-lg: var(--radius);
@@ -109,16 +78,6 @@ body {
 }
 
 @layer components {
-	.card-hover {
-		border: 1px solid var(--color-ink-700);
-		background: var(--color-ink-800);
-
-		&:hover {
-			transform: translateX(2px) translateY(-2px);
-			box-shadow: -6px 6px 0px 0px var(--color-ink-900);
-		}
-	}
-
 	.welcome-name {
 		transform: translateY(var(--name-y, 0%)) scale(var(--name-scale, 1));
 	}
@@ -196,61 +155,6 @@ body {
 }
 
 /* Animations */
-@keyframes noise {
-	0% {
-		transform: translate(0, 0);
-	}
-	10% {
-		transform: translate(-5%, -10%);
-	}
-	20% {
-		transform: translate(-15%, 5%);
-	}
-	30% {
-		transform: translate(7%, -25%);
-	}
-	40% {
-		transform: translate(-5%, 25%);
-	}
-	50% {
-		transform: translate(-15%, 10%);
-	}
-	60% {
-		transform: translate(15%, 0%);
-	}
-	70% {
-		transform: translate(0%, 15%);
-	}
-	80% {
-		transform: translate(3%, 35%);
-	}
-	90% {
-		transform: translate(-10%, 10%);
-	}
-	100% {
-		transform: translate(0, 0);
-	}
-}
-
-@keyframes page-new-blur-in {
-	0% {
-		opacity: 0;
-		filter: blur(12px);
-	}
-	40% {
-		opacity: 0.2;
-		filter: blur(8px);
-	}
-	72% {
-		opacity: 0.75;
-		filter: blur(2px);
-	}
-	100% {
-		opacity: 1;
-		filter: blur(0px);
-	}
-}
-
 @keyframes content-shell-in {
 	from {
 		opacity: 0;

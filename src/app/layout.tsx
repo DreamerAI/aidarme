@@ -1,21 +1,29 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Koulen, Inter, Press_Start_2P } from "next/font/google";
+import { Koulen, Inter, Oswald, Press_Start_2P } from "next/font/google";
 import { SmoothScrollLayout } from "@/layout/SmoothScrollLayout";
 import { ViewTransitions } from "next-view-transitions";
 import { YandexMetrica } from "@/components/Analytics/YandexMetrica";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { LanguageSelector } from "@/components/UI/Navigation/LanguageSelector";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const inter = Inter({
+	subsets: ["latin", "cyrillic"],
+	variable: "--font-inter",
+});
 const koulen = Koulen({
 	weight: "400",
 	subsets: ["latin"],
-	variable: "--font-koulen",
+	variable: "--font-koulen-face",
+});
+const oswald = Oswald({
+	weight: ["400", "500", "600", "700"],
+	subsets: ["latin", "cyrillic"],
+	variable: "--font-oswald",
 });
 const pressStart2P = Press_Start_2P({
 	weight: "400",
-	subsets: ["latin"],
+	subsets: ["latin", "cyrillic"],
 	variable: "--font-press-start",
 });
 
@@ -63,10 +71,11 @@ export default function RootLayout({
 }) {
 	return (
 		<ViewTransitions>
-			<html lang="en" className="scroll-smooth">
-				<body
-					className={`${koulen.variable} ${inter.variable} ${pressStart2P.variable} font-koulen`}
-				>
+			<html
+				lang="en"
+				className={`${koulen.variable} ${oswald.variable} ${inter.variable} ${pressStart2P.variable}`}
+			>
+				<body className="font-koulen">
 					<LanguageProvider>
 						<LanguageSelector />
 						<YandexMetrica />
