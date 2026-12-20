@@ -34,17 +34,17 @@ const LeftPageFace = ({
 		<div className="relative flex h-full w-full flex-col justify-between p-7 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-paper-300 bg-paper-200 overflow-hidden">
 			<EnsoMark className="pointer-events-none absolute -right-8 -bottom-8 w-44 h-44 text-ink-900/8" />
 
-			<div className="relative z-10 flex items-center justify-between font-mono text-[0.65rem] tracking-[0.16em] uppercase text-wash-200">
+			<div className="relative z-10 flex items-center justify-between font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-wash-200">
 				<span>NO. {String(index + 1).padStart(2, "0")}</span>
 				<span>{project.year}</span>
 			</div>
 
 			<div className="relative z-10 my-8">
-				<span className="block font-mono text-[0.65rem] tracking-[0.16em] uppercase text-accent-orange mb-3">
+				<span className="block font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-accent-orange mb-3">
 					{category}
 				</span>
 				<h3
-					className="font-koulen text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.92] tracking-wide uppercase text-ink-900"
+					className="font-koulen text-[clamp(1.7rem,3.2vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.01em] uppercase text-ink-900"
 					style={
 						enableViewTransition
 							? { viewTransitionName: `project-title-${project.id}` }
@@ -56,7 +56,7 @@ const LeftPageFace = ({
 			</div>
 
 			<div className="relative z-10 flex items-center justify-between">
-				<span className="font-mono text-[0.62rem] tracking-[0.14em] uppercase text-wash-200">
+				<span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-wash-200">
 					GitHub Archive
 				</span>
 				<span
@@ -80,7 +80,7 @@ const RightPageFace = ({ project, language, t }: PageFaceProps) => {
 				<p className="font-inter text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-wash-200 mb-4">
 					{t("projects.aboutProject")}
 				</p>
-				<p className="font-inter text-[0.96rem] md:text-[1.02rem] leading-[1.7] text-ink-800 max-w-[46ch]">
+				<p className="font-inter text-[0.95rem] md:text-[1rem] leading-[1.68] text-ink-800 max-w-[46ch]">
 					{description}
 				</p>
 
@@ -92,7 +92,7 @@ const RightPageFace = ({ project, language, t }: PageFaceProps) => {
 						{project.techStack.map((tech) => (
 							<span
 								key={tech}
-								className="border border-ink-900/15 bg-paper-200/55 px-2.5 py-1 font-inter text-[0.75rem] font-medium text-ink-900"
+								className="border border-ink-900/15 bg-paper-200/55 px-2.5 py-1 font-inter text-[0.8125rem] font-medium text-ink-900"
 							>
 								{tech}
 							</span>
@@ -183,7 +183,7 @@ export const Projects = () => {
 			id="projects"
 			className="relative w-full min-h-screen bg-ink-900 text-paper-100 px-6 py-16 md:px-10 md:py-24 lg:px-14 xl:px-20 font-inter overflow-x-clip flex flex-col justify-center"
 		>
-			<div className="flex items-center justify-between border-b border-paper-100/15 pb-3 mb-10 md:mb-14 font-mono text-[0.65rem] tracking-[0.16em] uppercase text-wash-100">
+			<div className="flex items-center justify-between border-b border-paper-100/15 pb-3 mb-10 md:mb-14 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-wash-100">
 				<span>SHEET 03</span>
 				<span>{t("projects.sectionTitle")}</span>
 			</div>
@@ -194,7 +194,7 @@ export const Projects = () => {
 					whileInView={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, ease: EASE }}
 					viewport={{ once: true }}
-					className="font-koulen text-[clamp(2.6rem,6vw,4.6rem)] leading-none tracking-wide uppercase"
+					className="font-koulen text-[clamp(1.8rem,4vw,3rem)] leading-[1.05] font-semibold tracking-[-0.01em] uppercase"
 				>
 					{t("projects.mainTitle")}
 				</motion.h2>

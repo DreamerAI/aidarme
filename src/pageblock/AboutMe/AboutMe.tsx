@@ -109,7 +109,7 @@ export const AboutMe = () => {
 		>
 			<SpiderLilyMark className="hidden lg:block absolute right-6 bottom-8 w-44 h-44 text-ink-900/22" />
 
-			<div className="relative z-10 flex items-center justify-between border-b border-paper-300 pb-3 mb-8 md:mb-12 font-mono text-[0.65rem] tracking-[0.16em] uppercase text-wash-200">
+			<div className="relative z-10 flex items-center justify-between border-b border-paper-300 pb-3 mb-8 md:mb-12 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-wash-200">
 				<span>SHEET 01</span>
 				<span>{t("about.sectionTitle")}</span>
 			</div>
@@ -121,7 +121,7 @@ export const AboutMe = () => {
 				animate={headerInView ? "visible" : "hidden"}
 				className="relative z-10 flex justify-between items-start mb-8 lg:mb-12"
 			>
-				<h2 className="font-koulen text-[clamp(2.2rem,5vw,3.6rem)] leading-none tracking-wide uppercase flex flex-wrap gap-x-3">
+				<h2 className="font-koulen text-[clamp(1.6rem,3.6vw,2.6rem)] leading-[1.08] tracking-[-0.01em] uppercase flex flex-wrap gap-x-3">
 					{t("about.name").split(" ").map((word, wordIndex) => (
 						<span key={`${word}-${wordIndex}`} className="flex overflow-hidden">
 							{word.split("").map((character, characterIndex) => (

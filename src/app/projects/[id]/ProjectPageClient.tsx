@@ -72,7 +72,7 @@ export default function ProjectPageClient({ project }: Props) {
 					</div>
 
 					<h1
-						className="font-koulen text-[clamp(3.2rem,9vw,7rem)] leading-[0.9] tracking-wide uppercase text-ink-900"
+						className="font-koulen text-[clamp(2rem,5.5vw,4.2rem)] leading-[1.02] font-semibold tracking-[-0.015em] uppercase text-ink-900"
 						style={{
 							viewTransitionName: `project-title-${project.id}`,
 							width: "fit-content",
@@ -93,7 +93,7 @@ export default function ProjectPageClient({ project }: Props) {
 							<h2 className="font-inter text-[0.75rem] font-semibold tracking-[0.14em] uppercase text-wash-200 mb-5">
 								{t("projects.aboutProject")}
 							</h2>
-							<p className="font-inter text-[1.05rem] md:text-[1.18rem] leading-[1.75] text-ink-800 max-w-[50ch]">
+							<p className="font-inter text-[1rem] md:text-[1.08rem] leading-[1.72] text-ink-800 max-w-[50ch]">
 								{description}
 							</p>
 						</div>
@@ -163,7 +163,7 @@ export default function ProjectPageClient({ project }: Props) {
 									{project.techStack.map((tech) => (
 										<span
 											key={tech}
-											className="border border-ink-900/15 bg-paper-100 px-3 py-1 font-inter text-[0.78rem] font-medium text-ink-900"
+											className="border border-ink-900/15 bg-paper-100 px-3 py-1 font-inter text-[0.8125rem] font-medium text-ink-900"
 										>
 											{tech}
 										</span>
@@ -173,7 +173,7 @@ export default function ProjectPageClient({ project }: Props) {
 						</div>
 
 						<div className="relative z-10 mt-10 pt-4 border-t border-paper-300 flex items-center justify-between">
-							<span className="font-mono text-[0.62rem] tracking-[0.16em] uppercase text-wash-200">
+							<span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-wash-200">
 								Archive Plate
 							</span>
 							<span
@@ -197,7 +197,7 @@ export default function ProjectPageClient({ project }: Props) {
 						<span className="text-[0.6rem] text-wash-200">
 							← {language === "ru" ? "Предыдущий" : "Prev"}
 						</span>
-						<span className="font-koulen text-xl md:text-2xl tracking-wide">
+						<span className="font-koulen text-base md:text-lg font-semibold tracking-wide">
 							{prevProject.title}
 						</span>
 					</Link>
@@ -209,7 +209,7 @@ export default function ProjectPageClient({ project }: Props) {
 						<span className="text-[0.6rem] text-wash-200">
 							{language === "ru" ? "Следующий" : "Next"} →
 						</span>
-						<span className="font-koulen text-xl md:text-2xl tracking-wide">
+						<span className="font-koulen text-base md:text-lg font-semibold tracking-wide">
 							{nextProject.title}
 						</span>
 					</Link>

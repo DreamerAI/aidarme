@@ -2,10 +2,9 @@ import "./globals.css";
 import type { Metadata } from "next";
 import {
 	IBM_Plex_Mono,
-	Inter,
-	Koulen,
-	Oswald,
+	Onest,
 	Press_Start_2P,
+	Unbounded,
 } from "next/font/google";
 import { GrainOverlay } from "@/components/GrainOverlay/GrainOverlay";
 import { SmoothScrollLayout } from "@/layout/SmoothScrollLayout";
@@ -14,20 +13,15 @@ import { YandexMetrica } from "@/components/Analytics/YandexMetrica";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { LanguageSelector } from "@/components/UI/Navigation/LanguageSelector";
 
-const inter = Inter({
+const inter = Onest({
+	weight: ["400", "500", "600", "700"],
 	subsets: ["latin", "cyrillic"],
 	variable: "--font-inter",
 });
-const koulen = Koulen({
-	weight: "400",
-	subsets: ["latin"],
-	variable: "--font-koulen-face",
-	adjustFontFallback: false,
-});
-const oswald = Oswald({
-	weight: ["400", "500", "600", "700"],
+const display = Unbounded({
+	weight: ["400", "500", "600", "700", "800"],
 	subsets: ["latin", "cyrillic"],
-	variable: "--font-display-ru",
+	variable: "--font-display",
 });
 const ibmPlexMono = IBM_Plex_Mono({
 	weight: ["400", "500", "600", "700"],
@@ -85,7 +79,7 @@ export default function RootLayout({
 		<ViewTransitions>
 			<html
 				lang="en"
-				className={`${koulen.variable} ${oswald.variable} ${inter.variable} ${ibmPlexMono.variable} ${pressStart2P.variable}`}
+				className={`${display.variable} ${inter.variable} ${ibmPlexMono.variable} ${pressStart2P.variable}`}
 			>
 				<body className="font-koulen">
 					<LanguageProvider>

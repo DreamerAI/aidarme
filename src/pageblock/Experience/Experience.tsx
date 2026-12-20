@@ -36,7 +36,7 @@ export const Experience = () => {
 			className="relative w-full min-h-screen bg-main-white text-ink-900 px-6 py-14 md:px-10 md:py-20 lg:px-14 xl:px-20 font-inter overflow-x-clip"
 		>
 			<SpiderLilyMark className="hidden lg:block absolute -left-4 bottom-8 w-44 h-44 text-ink-900/20 rotate-12" />
-			<div className="flex items-center justify-between border-b border-paper-300 pb-3 mb-10 md:mb-14 font-mono text-[0.65rem] tracking-[0.16em] uppercase text-wash-200">
+			<div className="flex items-center justify-between border-b border-paper-300 pb-3 mb-10 md:mb-14 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-wash-200">
 				<span>SHEET 02</span>
 				<span>{t("experience.sectionTitle")}</span>
 			</div>
@@ -47,7 +47,7 @@ export const Experience = () => {
 					whileInView={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.6, ease: EASE }}
 					viewport={{ once: true }}
-					className="font-koulen text-[clamp(2.5rem,6vw,4.2rem)] leading-none uppercase tracking-wide"
+					className="font-koulen text-[clamp(1.8rem,4vw,3rem)] leading-[1.05] uppercase tracking-[-0.01em] font-semibold"
 				>
 					{t("experience.mainTitle")}
 				</motion.h2>
@@ -85,7 +85,7 @@ export const Experience = () => {
 							<span className="block font-mono text-[0.6rem] tracking-[0.14em] uppercase opacity-75">
 								{String(index + 1).padStart(2, "0")}
 							</span>
-							<span className="block font-koulen text-lg tracking-wide uppercase whitespace-nowrap">
+							<span className="block font-koulen text-sm font-semibold tracking-wide uppercase whitespace-nowrap">
 								{job.company}
 							</span>
 							{isActive && (
@@ -135,11 +135,11 @@ export const Experience = () => {
 										<span className="font-mono text-[0.65rem] tracking-[0.16em] tabular-nums">
 											{String(index + 1).padStart(2, "0")}
 										</span>
-										<span className="font-mono text-[0.6rem] tracking-[0.1em] uppercase opacity-70">
+										<span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase opacity-75">
 											{language === "ru" ? job.dateRu : job.date}
 										</span>
 									</div>
-									<div className="font-koulen text-2xl tracking-wide uppercase leading-none">
+									<div className="font-koulen text-base font-semibold tracking-wide uppercase leading-snug">
 										{job.company}
 									</div>
 									<div className="mt-1 text-xs text-wash-200">
@@ -164,7 +164,7 @@ export const Experience = () => {
 								↗
 							</span>
 						</a>
-						<p className="text-[0.75rem] leading-relaxed text-wash-200">
+						<p className="text-[0.8125rem] leading-relaxed text-wash-200">
 							{t("experience.freelanceDesc")}
 						</p>
 					</div>
@@ -185,7 +185,7 @@ export const Experience = () => {
 									<p className="font-mono text-[0.65rem] tracking-[0.16em] uppercase text-accent-orange mb-2">
 										{role}
 									</p>
-									<h3 className="font-koulen text-[clamp(2.2rem,4.5vw,3.5rem)] leading-none tracking-wide uppercase text-ink-900">
+									<h3 className="font-koulen text-[clamp(1.5rem,3vw,2.2rem)] leading-[1.1] font-semibold tracking-[-0.01em] uppercase text-ink-900">
 										{activeJob.company}
 									</h3>
 								</div>
@@ -204,7 +204,7 @@ export const Experience = () => {
 										<span className="font-mono text-[0.7rem] font-semibold tracking-[0.1em] text-wash-200 tabular-nums">
 											{String(idx + 1).padStart(2, "0")}
 										</span>
-										<p className="text-[0.9rem] md:text-[0.95rem] leading-[1.65] text-ink-800 max-w-2xl">
+										<p className="text-[0.95rem] md:text-[1rem] leading-[1.68] text-ink-800 max-w-2xl">
 											{item}
 										</p>
 									</li>
@@ -216,7 +216,7 @@ export const Experience = () => {
 									{activeJob.technologies.map((tech) => (
 										<span
 											key={tech}
-											className="border border-ink-900/15 bg-paper-200/50 px-3 py-1 font-mono text-[0.65rem] font-medium tracking-[0.12em] uppercase text-ink-900"
+											className="border border-ink-900/15 bg-paper-200/50 px-3 py-1 font-mono text-[0.6875rem] font-medium tracking-[0.1em] uppercase text-ink-900"
 										>
 											{tech}
 										</span>

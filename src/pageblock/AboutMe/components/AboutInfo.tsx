@@ -37,7 +37,7 @@ export const AboutInfo = ({ inView }: { inView: boolean }) => {
 							role="tab"
 							aria-selected={isActive}
 							onClick={() => setActiveTab(tab.key)}
-							className={`relative shrink-0 flex items-baseline gap-2 py-3 font-inter text-[0.78rem] font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+							className={`relative shrink-0 flex items-baseline gap-2 py-3 font-inter text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer ${
 								isActive
 									? "text-ink-900"
 									: "text-wash-200 hover:text-ink-900"
@@ -78,7 +78,7 @@ export const AboutInfo = ({ inView }: { inView: boolean }) => {
 							transition={{ duration: 0.28, ease: EASE }}
 							className="flex flex-col gap-10"
 						>
-							<p className="font-inter text-[1rem] md:text-[1.08rem] leading-[1.75] text-ink-800 max-w-[56ch]">
+							<p className="font-inter text-[0.96rem] md:text-[1.02rem] leading-[1.72] text-ink-800 max-w-[54ch]">
 								{t("about.bio")}{" "}
 								<TepigTooltip>{t("about.pokemon")}</TepigTooltip>.
 							</p>
@@ -86,10 +86,10 @@ export const AboutInfo = ({ inView }: { inView: boolean }) => {
 							<div className="grid grid-cols-3 gap-6 max-w-md pt-6 border-t border-paper-300">
 								{STATS.map((stat) => (
 									<div key={stat.key} className="flex flex-col gap-1.5">
-										<span className="font-koulen text-[2.4rem] md:text-[2.8rem] leading-none text-ink-900 tabular-nums">
+										<span className="font-koulen text-[1.8rem] md:text-[2.2rem] leading-none text-ink-900 tabular-nums font-semibold">
 											<AnimatedNumber value={stat.value} inView={inView} />
 										</span>
-										<span className="font-inter text-[0.68rem] font-medium tracking-[0.08em] uppercase text-wash-200 leading-snug whitespace-pre-line">
+										<span className="font-inter text-[0.6875rem] font-medium tracking-[0.08em] uppercase text-wash-200 leading-snug whitespace-pre-line">
 											{t(`about.stats.${stat.key}`)}
 										</span>
 									</div>
@@ -109,14 +109,14 @@ export const AboutInfo = ({ inView }: { inView: boolean }) => {
 						>
 							{TECH_STACK.map((group) => (
 								<div key={group.key} className="flex flex-col gap-2">
-									<span className="font-inter text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-wash-200">
+									<span className="font-inter text-[0.6875rem] font-semibold tracking-[0.12em] uppercase text-wash-200">
 										{t(`about.techLabel.${group.key}`)}
 									</span>
 									<div className="flex flex-wrap gap-1.5">
 										{group.items.map((item) => (
 											<span
 												key={item}
-												className="border border-ink-900/12 bg-paper-200/50 px-2.5 py-1 font-inter text-[0.76rem] font-medium text-ink-900 transition-colors duration-200 hover:border-accent-orange hover:text-accent-orange cursor-default"
+												className="border border-ink-900/12 bg-paper-200/50 px-2.5 py-1 font-inter text-[0.8125rem] font-medium text-ink-900 transition-colors duration-200 hover:border-accent-orange hover:text-accent-orange cursor-default"
 											>
 												{item}
 											</span>
@@ -141,7 +141,7 @@ export const AboutInfo = ({ inView }: { inView: boolean }) => {
 									key={lang.code}
 									className="flex items-baseline justify-between py-4 first:pt-0"
 								>
-									<span className="font-koulen text-3xl tracking-wide text-ink-900">
+									<span className="font-koulen text-xl md:text-2xl font-semibold tracking-wide text-ink-900">
 										{lang.code}
 									</span>
 									<span className="font-inter text-sm font-medium text-wash-200 uppercase tracking-[0.12em]">

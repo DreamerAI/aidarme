@@ -9,12 +9,8 @@ body {
 	color: var(--color-paper-100);
 }
 
-html[lang="ru"] .font-koulen {
-	font-family: var(--font-display-ru), sans-serif;
-}
-
 @theme inline {
-	--font-koulen: var(--font-koulen-face), var(--font-display-ru), sans-serif;
+	--font-koulen: var(--font-display), sans-serif;
 	--font-inter: var(--font-inter), sans-serif;
 	--font-mono: var(--font-ibm-plex-mono), monospace;
 	--font-press-start: var(--font-press-start), monospace;

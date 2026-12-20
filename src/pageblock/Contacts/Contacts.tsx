@@ -87,7 +87,7 @@ export const Contacts = () => {
 						<span>SHEET 04 - CONTACT</span>
 						<HankoMark label="縁" className="h-5 w-5 text-[0.58rem]" />
 					</div>
-					<h3 className="font-koulen text-3xl md:text-5xl mb-4 tracking-wide">
+					<h3 className="font-koulen text-xl md:text-3xl leading-[1.15] font-semibold mb-4 tracking-[-0.01em]">
 						{t("contacts.headline")}
 					</h3>
 					<p className="font-inter text-ink-700 text-sm md:text-base leading-relaxed">

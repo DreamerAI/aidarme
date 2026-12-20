@@ -59,7 +59,7 @@ export const SceneContent = ({
 							"--name-y": nameYMobile,
 						} as CSSProperties
 					}
-					className="welcome-name flex items-baseline leading-none text-center font-bold text-[5.2rem] sm:text-[7rem] md:text-[10rem] lg:text-[17rem] xl:text-[20rem] tracking-[-0.02em]"
+					className="welcome-name flex items-baseline leading-none text-center font-bold text-[3.2rem] sm:text-[4.6rem] md:text-[6.2rem] lg:text-[8.5rem] xl:text-[10rem] tracking-[-0.03em]"
 				>
 					{LETTERS.map((letter, index) => (
 						<span
@@ -106,7 +106,7 @@ export const SceneContent = ({
 
 			<motion.div
 				style={{ opacity: titlesOpacity, pointerEvents: titlesOpacity }}
-				className="font-koulen uppercase text-2xl md:text-4xl absolute bottom-[18%] md:bottom-auto md:right-20 lg:right-24 text-center md:text-left space-y-2 tracking-wide"
+				className="font-koulen uppercase text-lg md:text-2xl absolute bottom-[18%] md:bottom-auto md:right-16 lg:right-24 text-center md:text-left space-y-2 tracking-wide"
 			>
 				<HighlightedTitle
 					text={t("welcome.title1")}
