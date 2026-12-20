@@ -1,111 +1,158 @@
 "use client";
 
-import { motion } from "motion/react";
-import React from "react";
-import { LANGUAGES, TECH_STACK } from "@/data/about";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import { LANGUAGES, STATS, TECH_STACK } from "@/data/about";
 import { useLanguage } from "@/context/LanguageContext";
-import { InfoSection } from "./InfoSection";
+import { AnimatedNumber } from "./AnimatedNumber";
 import { TepigTooltip } from "./TepigTooltip";
 
-const EASE = [0.2, 0.8, 0.2, 1] as const;
-const itemFadeUp = {
-	hidden: { opacity: 0, y: 15 },
-	visible: {
-		opacity: 1,
-		y: 0,
-		transition: { duration: 0.5, ease: EASE },
-	},
-};
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+type TabKey = "profile" | "stack" | "languages";
 
 export const AboutInfo = ({ inView }: { inView: boolean }) => {
-	const { t } = useLanguage();
+	const { t, language } = useLanguage();
+	const [activeTab, setActiveTab] = useState<TabKey>("profile");
+
+	const tabs: { key: TabKey; num: string; label: string }[] = [
+		{ key: "profile", num: "01", label: t("about.sections.profile") },
+		{ key: "stack", num: "02", label: t("about.sections.techStack") },
+		{ key: "languages", num: "03", label: t("about.sections.languages") },
+	];
 
 	return (
-		<div className="flex-1 min-w-0">
-			<motion.h3
-				variants={itemFadeUp}
-				initial="hidden"
-				animate={inView ? "visible" : "hidden"}
-				custom={0}
-				className="font-koulen text-[2rem] tracking-[0.04em] uppercase mb-5 lg:mb-7"
+		<div className="flex-1 min-w-0 flex flex-col">
+			<div
+				role="tablist"
+				aria-label={t("about.sectionTitle")}
+				className="flex items-center gap-6 sm:gap-8 border-b border-paper-300 mb-8 overflow-x-auto no-scrollbar"
 			>
-				{t("about.infoTitle")}
-			</motion.h3>
-
-			<InfoSection
-				number="01"
-				title={t("about.sections.profile")}
-				delay={0.05}
-				inView={inView}
-			>
-				<motion.p
-					variants={itemFadeUp}
-					className="font-inter text-[0.85rem] leading-relaxed text-wash-300 max-w-110"
-				>
-					{t("about.bio")} <TepigTooltip>{t("about.pokemon")}</TepigTooltip>.
-				</motion.p>
-			</InfoSection>
-
-			<InfoSection
-				number="02"
-				title={t("about.sections.techStack")}
-				delay={0.15}
-				inView={inView}
-			>
-				<div className="flex flex-col gap-0.5">
-					{TECH_STACK.map((row) => (
-						<motion.div
-							variants={itemFadeUp}
-							key={row.key}
-							className="flex items-baseline gap-4 py-0.75"
-						>
-							<span className="font-inter text-[0.7rem] sm:text-[0.7rem] font-bold tracking-widest uppercase text-ink-900 min-w-25 sm:min-w-32.5 shrink-0">
-								{t(`about.techLabel.${row.key}`)}
-							</span>
-							<span className="font-inter text-[0.8rem] text-wash-300 flex flex-wrap gap-x-1">
-								{row.items.map((item, index) => (
-									<React.Fragment key={item}>
-										{index > 0 && (
-											<span className="text-wash-100 mx-0.5">•</span>
-										)}
-										<span className="hover:text-accent-orange transition-colors cursor-default">
-											{item}
-										</span>
-									</React.Fragment>
-								))}
-							</span>
-						</motion.div>
-					))}
-				</div>
-			</InfoSection>
-
-			<InfoSection
-				number="03"
-				title={t("about.sections.languages")}
-				delay={0.25}
-				inView={inView}
-			>
-				<div className="flex flex-wrap items-baseline gap-6">
-					{LANGUAGES.map((language, index) => (
-						<motion.div
-							variants={itemFadeUp}
-							key={language.code}
-							className={`flex items-baseline gap-2 font-inter ${
-								index < LANGUAGES.length - 1
-									? "pr-6 border-r border-paper-300"
-									: ""
+				{tabs.map((tab) => {
+					const isActive = tab.key === activeTab;
+					return (
+						<button
+							key={tab.key}
+							type="button"
+							role="tab"
+							aria-selected={isActive}
+							onClick={() => setActiveTab(tab.key)}
+							className={`relative shrink-0 flex items-baseline gap-2 py-3 font-inter text-[0.78rem] font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+								isActive
+									? "text-ink-900"
+									: "text-wash-200 hover:text-ink-900"
 							}`}
 						>
-							<span className="text-[0.85rem] font-bold uppercase text-ink-900">
-								{language.code}
+							<span
+								className={`text-[0.68rem] tabular-nums ${
+									isActive ? "text-accent-orange" : "opacity-60"
+								}`}
+							>
+								{tab.num}
 							</span>
-							<span className="text-[0.8rem] text-wash-200">
-								{t(`about.langLevels.${language.levelKey}`)}
-							</span>
+							<span>{tab.label}</span>
+							{isActive && (
+								<motion.span
+									layoutId="about-tab-line"
+									transition={{
+										type: "spring",
+										stiffness: 380,
+										damping: 32,
+									}}
+									className="absolute left-0 right-0 bottom-0 h-[2px] bg-accent-orange"
+								/>
+							)}
+						</button>
+					);
+				})}
+			</div>
+
+			<div className="min-h-[260px]">
+				<AnimatePresence mode="wait">
+					{activeTab === "profile" && (
+						<motion.div
+							key={`profile-${language}`}
+							initial={{ opacity: 0, y: 10 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: -8 }}
+							transition={{ duration: 0.28, ease: EASE }}
+							className="flex flex-col gap-10"
+						>
+							<p className="font-inter text-[1rem] md:text-[1.08rem] leading-[1.75] text-ink-800 max-w-[56ch]">
+								{t("about.bio")}{" "}
+								<TepigTooltip>{t("about.pokemon")}</TepigTooltip>.
+							</p>
+
+							<div className="grid grid-cols-3 gap-6 max-w-md pt-6 border-t border-paper-300">
+								{STATS.map((stat) => (
+									<div key={stat.key} className="flex flex-col gap-1.5">
+										<span className="font-koulen text-[2.4rem] md:text-[2.8rem] leading-none text-ink-900 tabular-nums">
+											<AnimatedNumber value={stat.value} inView={inView} />
+										</span>
+										<span className="font-inter text-[0.68rem] font-medium tracking-[0.08em] uppercase text-wash-200 leading-snug whitespace-pre-line">
+											{t(`about.stats.${stat.key}`)}
+										</span>
+									</div>
+								))}
+							</div>
 						</motion.div>
-					))}
-				</div>
-			</InfoSection>
+					)}
+
+					{activeTab === "stack" && (
+						<motion.div
+							key={`stack-${language}`}
+							initial={{ opacity: 0, y: 10 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: -8 }}
+							transition={{ duration: 0.28, ease: EASE }}
+							className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6"
+						>
+							{TECH_STACK.map((group) => (
+								<div key={group.key} className="flex flex-col gap-2">
+									<span className="font-inter text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-wash-200">
+										{t(`about.techLabel.${group.key}`)}
+									</span>
+									<div className="flex flex-wrap gap-1.5">
+										{group.items.map((item) => (
+											<span
+												key={item}
+												className="border border-ink-900/12 bg-paper-200/50 px-2.5 py-1 font-inter text-[0.76rem] font-medium text-ink-900 transition-colors duration-200 hover:border-accent-orange hover:text-accent-orange cursor-default"
+											>
+												{item}
+											</span>
+										))}
+									</div>
+								</div>
+							))}
+						</motion.div>
+					)}
+
+					{activeTab === "languages" && (
+						<motion.div
+							key={`languages-${language}`}
+							initial={{ opacity: 0, y: 10 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: -8 }}
+							transition={{ duration: 0.28, ease: EASE }}
+							className="divide-y divide-paper-300/80 max-w-md"
+						>
+							{LANGUAGES.map((lang) => (
+								<div
+									key={lang.code}
+									className="flex items-baseline justify-between py-4 first:pt-0"
+								>
+									<span className="font-koulen text-3xl tracking-wide text-ink-900">
+										{lang.code}
+									</span>
+									<span className="font-inter text-sm font-medium text-wash-200 uppercase tracking-[0.12em]">
+										{t(`about.langLevels.${lang.levelKey}`)}
+									</span>
+								</div>
+							))}
+						</motion.div>
+					)}
+				</AnimatePresence>
+			</div>
 		</div>
 	);
 };

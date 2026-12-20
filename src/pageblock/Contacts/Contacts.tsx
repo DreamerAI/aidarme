@@ -1,6 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import {
+	motion,
+	useMotionValue,
+	useScroll,
+	useSpring,
+	useTransform,
+} from "motion/react";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import {
+	EnsoMark,
+	HankoMark,
+} from "@/components/UI/Effects/MangaAccents";
 import { SOCIAL_LINKS } from "@/data/socials";
 import { useLanguage } from "@/context/LanguageContext";
 import { TitleReveal } from "./components/TitleReveal";
@@ -8,30 +20,73 @@ import { PokeballButton } from "./components/PokeballButton";
 
 export const Contacts = () => {
 	const { t } = useLanguage();
-	const [time, setTime] = useState("");
+	const sectionRef = useRef<HTMLElement>(null);
+
+	const { scrollYProgress } = useScroll({
+		target: sectionRef,
+		offset: ["start end", "end end"],
+	});
+
+	const mouseX = useMotionValue(0);
+	const mouseY = useMotionValue(0);
+	const artMouseX = useSpring(useTransform(mouseX, [-0.5, 0.5], [18, -18]), {
+		stiffness: 110,
+		damping: 24,
+	});
+	const artMouseY = useSpring(useTransform(mouseY, [-0.5, 0.5], [14, -14]), {
+		stiffness: 110,
+		damping: 24,
+	});
+
+	const artScrollY = useTransform(scrollYProgress, [0, 1], ["-8%", "6%"]);
+	const artScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.16]);
 
 	useEffect(() => {
-		const updateTime = () => {
-			const moscowTime = new Intl.DateTimeFormat("en-GB", {
-				timeZone: "Europe/Moscow",
-				hour: "2-digit",
-				minute: "2-digit",
-				second: "2-digit",
-			}).format(new Date());
-			setTime(`${moscowTime} MSK`);
+		const handlePointerMove = (event: PointerEvent) => {
+			if (!sectionRef.current) return;
+			const rect = sectionRef.current.getBoundingClientRect();
+			mouseX.set((event.clientX - rect.left) / rect.width - 0.5);
+			mouseY.set((event.clientY - rect.top) / rect.height - 0.5);
 		};
-		updateTime();
-		const interval = setInterval(updateTime, 1000);
-		return () => clearInterval(interval);
-	}, []);
+		window.addEventListener("pointermove", handlePointerMove, {
+			passive: true,
+		});
+		return () => window.removeEventListener("pointermove", handlePointerMove);
+	}, [mouseX, mouseY]);
 
 	return (
 		<section
 			id="contact"
-			className="relative w-full bg-main-white text-ink-900 pt-32 pb-10 px-6 md:px-20 flex flex-col justify-between min-h-screen"
+			ref={sectionRef}
+			className="relative w-full bg-main-white text-ink-900 pt-24 pb-10 px-6 md:px-20 flex flex-col justify-between min-h-screen overflow-hidden"
 		>
-			<div className="flex flex-col md:flex-row justify-between items-start gap-10">
+			<motion.div
+				style={{ x: artMouseX, y: artScrollY, scale: artScale }}
+				className="pointer-events-none absolute -inset-6 select-none will-change-transform"
+				aria-hidden="true"
+			>
+				<motion.div
+					style={{ y: artMouseY }}
+					animate={{ rotate: [0, 0.8, 0] }}
+					transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+					className="relative h-full w-full"
+				>
+					<Image
+						src="/images/paper-ink-wash.jpg"
+						alt=""
+						fill
+						sizes="100vw"
+						className="object-cover opacity-75 mix-blend-multiply"
+					/>
+				</motion.div>
+			</motion.div>
+
+			<div className="relative z-10 flex flex-col md:flex-row justify-between items-start gap-10">
 				<div className="max-w-md">
+					<div className="mb-3 flex items-center gap-3 font-mono text-[0.65rem] tracking-[0.16em] uppercase text-wash-200">
+						<span>SHEET 04 - CONTACT</span>
+						<HankoMark label="縁" className="h-5 w-5 text-[0.58rem]" />
+					</div>
 					<h3 className="font-koulen text-3xl md:text-5xl mb-4 tracking-wide">
 						{t("contacts.headline")}
 					</h3>
@@ -39,21 +94,15 @@ export const Contacts = () => {
 						{t("contacts.subheadline")}
 					</p>
 				</div>
-
-				<div className="hidden md:flex flex-col items-start md:items-end gap-2 font-inter text-sm font-bold tracking-widest uppercase">
-					<span className="text-wash-200 mb-2">{t("contacts.localTime")}</span>
-					<span className="bg-paper-200 text-ink-900 px-4 py-2 rounded-full tabular-nums min-w-30 text-center">
-						{time || t("contacts.loading")}
-					</span>
-				</div>
 			</div>
 
-			<div className="flex flex-col items-center justify-center flex-1 my-20">
+			<div className="relative z-10 flex flex-col items-center justify-center flex-1 my-20">
+				<EnsoMark className="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-28 h-28 text-ink-900/12" />
 				<TitleReveal />
 				<PokeballButton />
 			</div>
 
-			<div className="flex flex-col md:flex-row justify-between items-end border-t border-paper-300 pt-8 gap-6">
+			<div className="relative z-10 flex flex-col md:flex-row justify-between items-end border-t border-paper-300 pt-8 gap-6">
 				<div className="flex flex-wrap gap-6 font-inter text-sm font-bold tracking-widest uppercase">
 					{SOCIAL_LINKS.map((social) => (
 						<a

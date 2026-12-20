@@ -1,208 +1,268 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "motion/react";
-import { useRef } from "react";
-import { jobsData } from "@/data/jobs";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import {
+	HankoMark,
+	SpiderLilyMark,
+} from "@/components/UI/Effects/MangaAccents";
 import { useLanguage } from "@/context/LanguageContext";
+import { jobsData } from "@/data/jobs";
 
-const EASE = [0.2, 0.8, 0.2, 1] as const;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const Experience = () => {
 	const { t, language } = useLanguage();
-	const containerRef = useRef<HTMLDivElement>(null);
-	const { scrollYProgress } = useScroll({
-		target: containerRef,
-		offset: ["start center", "end center"],
-	});
+	const [activeIndex, setActiveIndex] = useState(0);
 
+	const activeJob = jobsData[activeIndex] ?? jobsData[0];
 	const cvFile =
 		language === "ru"
 			? "Aidar_Abdykaiymov_CV_RU.pdf"
 			: "Aidar_Abdykaiymov_CV.pdf";
 
-	const scaleY = useSpring(scrollYProgress, {
-		stiffness: 100,
-		damping: 30,
-		restDelta: 0.001,
-	});
+	const descriptions =
+		language === "ru" ? activeJob.descriptionRu : activeJob.description;
+	const role = language === "ru" ? activeJob.roleRu : activeJob.role;
+	const date = language === "ru" ? activeJob.dateRu : activeJob.date;
+	const location =
+		language === "ru"
+			? activeJob.locationRu || t("experience.remote")
+			: activeJob.location || "REMOTE";
 
 	return (
 		<section
 			id="experience"
-			ref={containerRef}
-			className="relative w-full min-h-screen bg-main-white text-ink-900 px-6 py-10 md:px-10 lg:px-14 xl:px-20 font-inter overflow-hidden"
+			className="relative w-full min-h-screen bg-main-white text-ink-900 px-6 py-14 md:px-10 md:py-20 lg:px-14 xl:px-20 font-inter overflow-x-clip"
 		>
-			<div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 lg:mb-20 gap-4">
-				<div className="hidden md:flex flex-col items-start">
-					<span className="font-koulen text-[3rem] leading-none">[02]</span>
-					<span className="text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-accent-orange">
-						{t("experience.sidebarTitle")}
+			<SpiderLilyMark className="hidden lg:block absolute -left-4 bottom-8 w-44 h-44 text-ink-900/20 rotate-12" />
+			<div className="flex items-center justify-between border-b border-paper-300 pb-3 mb-10 md:mb-14 font-mono text-[0.65rem] tracking-[0.16em] uppercase text-wash-200">
+				<span>SHEET 02</span>
+				<span>{t("experience.sectionTitle")}</span>
+			</div>
+
+			<div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-16 gap-4">
+				<motion.h2
+					initial={{ opacity: 0, y: 18 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.6, ease: EASE }}
+					viewport={{ once: true }}
+					className="font-koulen text-[clamp(2.5rem,6vw,4.2rem)] leading-none uppercase tracking-wide"
+				>
+					{t("experience.mainTitle")}
+				</motion.h2>
+
+				<div className="flex items-center gap-4 font-mono text-xs tracking-[0.16em] uppercase text-wash-200 tabular-nums">
+					<HankoMark label="歴" />
+					<span>
+						<span className="text-ink-900 font-semibold">
+							{String(activeIndex + 1).padStart(2, "0")}
+						</span>
+						<span className="mx-1.5 opacity-40">/</span>
+						<span>{String(jobsData.length).padStart(2, "0")}</span>
 					</span>
-				</div>
-				<div className="flex flex-col md:items-end w-full md:w-auto">
-					<h3 className="text-[0.75rem] font-medium tracking-[0.15em] uppercase text-wash-200 mb-4 text-left md:text-right">
-						{t("experience.sectionTitle")}
-					</h3>
-					<motion.h2
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.6, ease: EASE }}
-						viewport={{ once: true }}
-						className="font-koulen text-[clamp(2.5rem,6vw,4rem)] leading-none uppercase tracking-wide text-left md:text-right"
-					>
-						{t("experience.mainTitle")}
-					</motion.h2>
 				</div>
 			</div>
 
-			<div className="flex flex-col lg:flex-row gap-12 lg:gap-24">
-				{/* Left sidebar / Animated Interactive Block */}
-				<div className="hidden lg:flex flex-col w-[320px] shrink-0 sticky top-32 h-fit gap-8">
-					{/* Interactive CV Download Block */}
-					<a
-						href={cvFile}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="group relative w-full aspect-square border border-paper-300 flex items-center justify-center overflow-hidden hover:border-ink-900 transition-colors duration-500 cursor-pointer bg-main-white"
-					>
-						{/* Background Fill Animation */}
-						<div className="absolute inset-0 bg-ink-900 scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]" />
-
-						{/* Crosshair Decor */}
-						<div className="absolute top-4 right-4 w-4 h-4 text-wash-200 group-hover:text-main-white transition-colors duration-500 z-10">
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="1"
-								aria-hidden="true"
-							>
-								<circle cx="12" cy="12" r="10" />
-								<path d="M12 2v20M2 12h20" />
-							</svg>
-						</div>
-
-						<div className="absolute bottom-4 left-4 text-[0.6rem] font-bold uppercase tracking-widest text-wash-200 group-hover:text-paper-300 transition-colors duration-500 z-10">
-							{t("experience.pdfLabel")}
-						</div>
-
-						{/* Center Arrow */}
-						<div className="absolute z-10 text-ink-900 group-hover:text-main-white transition-colors duration-500 group-hover:-translate-y-1 group-hover:scale-110">
-							<svg
-								width="40"
-								height="40"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="1.5"
-								aria-hidden="true"
-							>
-								<path d="M12 4v16m0 0l-6-6m6 6l6-6" />
-							</svg>
-						</div>
-
-						{/* Spinning Text */}
-						<motion.div
-							animate={{ rotate: 360 }}
-							transition={{ duration: 15, ease: "linear", repeat: Infinity }}
-							className="absolute w-[85%] h-[85%] z-0 opacity-50 group-hover:opacity-100 group-hover:text-main-white transition-opacity duration-500"
+			<div
+				role="tablist"
+				aria-label={t("experience.mainTitle")}
+				className="flex lg:hidden gap-2 overflow-x-auto no-scrollbar border-b border-paper-300 mb-8"
+			>
+				{jobsData.map((job, index) => {
+					const isActive = index === activeIndex;
+					return (
+						<button
+							key={job.id}
+							type="button"
+							role="tab"
+							aria-selected={isActive}
+							onClick={() => setActiveIndex(index)}
+							className={`relative shrink-0 px-3 py-3 text-left transition-colors cursor-pointer ${
+								isActive ? "text-ink-900" : "text-wash-200"
+							}`}
 						>
-							<svg
-								viewBox="0 0 100 100"
-								className="w-full h-full text-ink-900 group-hover:text-main-white transition-colors duration-500"
-								aria-hidden="true"
-							>
-								<path
-									id="textPath"
-									d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0"
-									fill="none"
+							<span className="block font-mono text-[0.6rem] tracking-[0.14em] uppercase opacity-75">
+								{String(index + 1).padStart(2, "0")}
+							</span>
+							<span className="block font-koulen text-lg tracking-wide uppercase whitespace-nowrap">
+								{job.company}
+							</span>
+							{isActive && (
+								<motion.span
+									layoutId="exp-mobile-tab"
+									transition={{ type: "spring", stiffness: 360, damping: 32 }}
+									className="absolute left-0 right-0 bottom-0 h-[2px] bg-accent-orange"
 								/>
-								<text
-									fontSize="9"
-									className="font-koulen uppercase fill-current text-ink-900 group-hover:text-main-white transition-colors duration-500"
-								>
-									<textPath
-										href="#textPath"
-										startOffset="0%"
-										textLength="205"
-										lengthAdjust="spacingAndGlyphs"
-									>
-										{t("experience.pdfSpin")}
-									</textPath>
-								</text>
-							</svg>
-						</motion.div>
-					</a>
+							)}
+						</button>
+					);
+				})}
+			</div>
 
-					<div className="border-l border-ink-900 pl-5 py-2">
-						<p className="text-[0.7rem] font-bold uppercase tracking-widest leading-relaxed text-ink-900">
-							{t("experience.freelanceLabel")}
-						</p>
-						<p className="text-[0.75rem] text-wash-200 mt-2">
+			<div className="grid grid-cols-1 lg:grid-cols-[290px_1fr] xl:grid-cols-[330px_1fr] gap-10 lg:gap-16 xl:gap-24 items-start">
+				<aside className="hidden lg:flex flex-col sticky top-24 gap-10 pr-6 border-r border-paper-300">
+					<nav
+						aria-label={t("experience.mainTitle")}
+						className="flex flex-col gap-1"
+					>
+						{jobsData.map((job, index) => {
+							const isActive = index === activeIndex;
+							return (
+								<button
+									key={job.id}
+									type="button"
+									onClick={() => setActiveIndex(index)}
+									aria-current={isActive ? "true" : undefined}
+									className={`group relative w-full text-left pl-5 py-4 transition-colors duration-300 cursor-pointer ${
+										isActive
+											? "text-ink-900"
+											: "text-wash-200 hover:text-ink-900"
+									}`}
+								>
+									{isActive && (
+										<motion.span
+											layoutId="exp-active-bar"
+											transition={{
+												type: "spring",
+												stiffness: 340,
+												damping: 30,
+											}}
+											className="absolute left-0 top-3 bottom-3 w-[2px] bg-accent-orange"
+										/>
+									)}
+									<div className="flex items-baseline justify-between gap-2 mb-1">
+										<span className="font-mono text-[0.65rem] tracking-[0.16em] tabular-nums">
+											{String(index + 1).padStart(2, "0")}
+										</span>
+										<span className="font-mono text-[0.6rem] tracking-[0.1em] uppercase opacity-70">
+											{language === "ru" ? job.dateRu : job.date}
+										</span>
+									</div>
+									<div className="font-koulen text-2xl tracking-wide uppercase leading-none">
+										{job.company}
+									</div>
+									<div className="mt-1 text-xs text-wash-200">
+										{language === "ru" ? job.roleRu : job.role}
+									</div>
+								</button>
+							);
+						})}
+					</nav>
+
+					<div className="pt-6 border-t border-paper-300 flex flex-col gap-4">
+						<a
+							href={cvFile}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="group flex items-center justify-between border border-ink-900/20 bg-paper-200/50 px-4 py-3.5 transition-colors duration-300 hover:bg-ink-900 hover:text-paper-100 hover:border-ink-900"
+						>
+							<span className="font-mono text-[0.7rem] font-semibold tracking-[0.16em] uppercase">
+								{t("experience.pdfLabel")}
+							</span>
+							<span className="font-mono text-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+								↗
+							</span>
+						</a>
+						<p className="text-[0.75rem] leading-relaxed text-wash-200">
 							{t("experience.freelanceDesc")}
 						</p>
 					</div>
-				</div>
+				</aside>
 
-				{/* The Timeline */}
-				<div className="relative flex-1 pl-10 md:pl-16">
-					{/* The progress bar line */}
-					<div className="absolute left-2 md:left-4 top-2 bottom-0 w-px bg-paper-300 -translate-x-1/2 origin-top">
-						<motion.div
-							className="absolute top-0 left-0 w-full bg-ink-900 origin-top h-full"
-							style={{ scaleY }}
-						/>
-					</div>
-
-					<div className="flex flex-col gap-12 md:gap-20 relative z-10 pb-10">
-						{jobsData.map((job, index) => (
-							<motion.div
-								key={job.id}
-								initial={{ opacity: 0, x: 20 }}
-								whileInView={{ opacity: 1, x: 0 }}
-								transition={{ duration: 0.6, delay: index * 0.1, ease: EASE }}
-								viewport={{ once: true, margin: "-100px" }}
-								className="relative flex flex-col group"
-							>
-								{/* Dot */}
-								<div className="absolute -left-8 md:-left-12 top-2 w-2.25 h-2.25 rounded-full bg-ink-900 -translate-x-1/2 ring-4 ring-transparent group-hover:ring-accent-orange/20 group-hover:bg-accent-orange group-hover:scale-125 transition-all duration-300 ease-out" />
-
-								<div className="flex flex-col md:flex-row md:items-baseline justify-between mb-4 gap-1 md:gap-4">
-									<div>
-										<h4 className="font-koulen text-[1.5rem] tracking-wide uppercase text-ink-900 leading-none">
-											{job.company}
-										</h4>
-										<p className="text-[0.8rem] text-wash-300 mt-2 font-inter">
-											{language === "ru" ? job.roleRu : job.role}
-										</p>
-									</div>
-									<div className="flex flex-col md:items-end text-left md:text-right mt-2 md:mt-0">
-										<span className="text-[0.7rem] font-bold tracking-widest uppercase text-ink-900">
-											{language === "ru" ? job.dateRu : job.date}
-										</span>
-										<span className="text-[0.65rem] tracking-widest uppercase text-wash-200 mt-1">
-											{language === "ru"
-												? job.locationRu || t("experience.remote")
-												: job.location || "REMOTE"}
-										</span>
-									</div>
+				<div className="min-w-0">
+					<AnimatePresence mode="wait">
+						<motion.article
+							key={`${activeJob.id}-${language}`}
+							initial={{ opacity: 0, y: 12 }}
+							animate={{ opacity: 1, y: 0 }}
+							exit={{ opacity: 0, y: -8 }}
+							transition={{ duration: 0.32, ease: EASE }}
+							className="flex flex-col"
+						>
+							<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-ink-900/15">
+								<div>
+									<p className="font-mono text-[0.65rem] tracking-[0.16em] uppercase text-accent-orange mb-2">
+										{role}
+									</p>
+									<h3 className="font-koulen text-[clamp(2.2rem,4.5vw,3.5rem)] leading-none tracking-wide uppercase text-ink-900">
+										{activeJob.company}
+									</h3>
 								</div>
+								<div className="flex flex-col sm:items-end gap-1 font-mono text-[0.7rem] tracking-[0.12em] uppercase">
+									<span className="font-semibold text-ink-900">{date}</span>
+									<span className="text-wash-200">{location}</span>
+								</div>
+							</div>
 
-								<ul className="list-none space-y-3 mt-4 text-[0.85rem] leading-relaxed text-wash-300 max-w-2xl">
-									{(language === "ru"
-										? job.descriptionRu
-										: job.description
-									).map((desc, i) => (
-										<li
-											key={i}
-											className="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-ink-900 before:font-bold"
+							<ol className="divide-y divide-paper-300/80 mt-2">
+								{descriptions.map((item, idx) => (
+									<li
+										key={item}
+										className="grid grid-cols-[2.25rem_1fr] gap-3 py-5 items-baseline"
+									>
+										<span className="font-mono text-[0.7rem] font-semibold tracking-[0.1em] text-wash-200 tabular-nums">
+											{String(idx + 1).padStart(2, "0")}
+										</span>
+										<p className="text-[0.9rem] md:text-[0.95rem] leading-[1.65] text-ink-800 max-w-2xl">
+											{item}
+										</p>
+									</li>
+								))}
+							</ol>
+
+							{activeJob.technologies.length > 0 && (
+								<div className="mt-6 pt-5 border-t border-paper-300 flex flex-wrap items-center gap-2">
+									{activeJob.technologies.map((tech) => (
+										<span
+											key={tech}
+											className="border border-ink-900/15 bg-paper-200/50 px-3 py-1 font-mono text-[0.65rem] font-medium tracking-[0.12em] uppercase text-ink-900"
 										>
-											{desc}
-										</li>
+											{tech}
+										</span>
 									))}
-								</ul>
-							</motion.div>
-						))}
+								</div>
+							)}
+
+							<div className="mt-10 pt-5 border-t border-paper-300 flex items-center justify-between font-mono text-[0.7rem] tracking-[0.14em] uppercase">
+								<button
+									type="button"
+									onClick={() =>
+										setActiveIndex((prev) => Math.max(0, prev - 1))
+									}
+									disabled={activeIndex === 0}
+									className="py-1 text-ink-900 disabled:opacity-25 disabled:cursor-not-allowed hover:text-accent-orange transition-colors cursor-pointer"
+								>
+									← {language === "ru" ? "Назад" : "Prev"}
+								</button>
+								<button
+									type="button"
+									onClick={() =>
+										setActiveIndex((prev) =>
+											Math.min(jobsData.length - 1, prev + 1),
+										)
+									}
+									disabled={activeIndex === jobsData.length - 1}
+									className="py-1 text-ink-900 disabled:opacity-25 disabled:cursor-not-allowed hover:text-accent-orange transition-colors cursor-pointer"
+								>
+									{language === "ru" ? "Дальше" : "Next"} →
+								</button>
+							</div>
+						</motion.article>
+					</AnimatePresence>
+
+					<div className="mt-10 pt-6 border-t border-paper-300 flex flex-col gap-3 lg:hidden">
+						<a
+							href={cvFile}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="flex items-center justify-between border border-ink-900/20 bg-paper-200/60 px-4 py-3.5 text-ink-900 active:bg-ink-900 active:text-paper-100 transition-colors"
+						>
+							<span className="font-mono text-[0.7rem] font-semibold tracking-[0.16em] uppercase">
+								{t("experience.pdfLabel")}
+							</span>
+							<span className="font-mono text-sm">↗</span>
+						</a>
 					</div>
 				</div>
 			</div>

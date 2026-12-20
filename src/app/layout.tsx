@@ -1,6 +1,13 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Koulen, Inter, Oswald, Press_Start_2P } from "next/font/google";
+import {
+	IBM_Plex_Mono,
+	Inter,
+	Koulen,
+	Oswald,
+	Press_Start_2P,
+} from "next/font/google";
+import { GrainOverlay } from "@/components/GrainOverlay/GrainOverlay";
 import { SmoothScrollLayout } from "@/layout/SmoothScrollLayout";
 import { ViewTransitions } from "next-view-transitions";
 import { YandexMetrica } from "@/components/Analytics/YandexMetrica";
@@ -15,11 +22,17 @@ const koulen = Koulen({
 	weight: "400",
 	subsets: ["latin"],
 	variable: "--font-koulen-face",
+	adjustFontFallback: false,
 });
 const oswald = Oswald({
 	weight: ["400", "500", "600", "700"],
 	subsets: ["latin", "cyrillic"],
-	variable: "--font-oswald",
+	variable: "--font-display-ru",
+});
+const ibmPlexMono = IBM_Plex_Mono({
+	weight: ["400", "500", "600", "700"],
+	subsets: ["latin", "cyrillic"],
+	variable: "--font-ibm-plex-mono",
 });
 const pressStart2P = Press_Start_2P({
 	weight: "400",
@@ -33,7 +46,7 @@ export const metadata: Metadata = {
 		template: "%s | Aidar Abdykaiymov",
 	},
 	description:
-		"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer based in Moscow. Exploring creative web development, high-performance web apps, and modern design.",
+		"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer. Exploring creative web development, high-performance web apps, and modern design.",
 	keywords: [
 		"Aidar Abdykaiymov",
 		"DreamerAI",
@@ -42,7 +55,6 @@ export const metadata: Metadata = {
 		"React Specialist",
 		"UI Designer",
 		"Web Developer",
-		"Moscow",
 		"Portfolio",
 	],
 	authors: [{ name: "Aidar Abdykaiymov" }],
@@ -53,14 +65,14 @@ export const metadata: Metadata = {
 		url: "https://github.com/DreamerAI",
 		title: "Aidar Abdykaiymov | Frontend Engineer & UI Designer",
 		description:
-			"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer based in Moscow.",
+			"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer.",
 		siteName: "Aidar Abdykaiymov Portfolio",
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: "Aidar Abdykaiymov | Frontend Engineer",
 		description:
-			"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer based in Moscow.",
+			"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer.",
 	},
 };
 
@@ -73,10 +85,11 @@ export default function RootLayout({
 		<ViewTransitions>
 			<html
 				lang="en"
-				className={`${koulen.variable} ${oswald.variable} ${inter.variable} ${pressStart2P.variable}`}
+				className={`${koulen.variable} ${oswald.variable} ${inter.variable} ${ibmPlexMono.variable} ${pressStart2P.variable}`}
 			>
 				<body className="font-koulen">
 					<LanguageProvider>
+						<GrainOverlay />
 						<LanguageSelector />
 						<YandexMetrica />
 						<SmoothScrollLayout>

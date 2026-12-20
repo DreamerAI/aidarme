@@ -5,10 +5,9 @@ export default function Home() {
 	return (
 		<div className="flex flex-col w-full relative">
 			<WelcomePageV2 />
-			{/* TODO: Add Trigger once */}
 			<AboutMe />
 			<Experience />
-			{/* <Projects /> */}
+			<Projects />
 			<Contacts />
 		</div>
 	);

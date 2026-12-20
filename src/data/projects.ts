@@ -9,80 +9,99 @@ export type Project = {
 	descriptionRu: string;
 	techStack: string[];
 	galleryImages: string[];
+	githubUrl?: string;
+	liveUrl?: string;
+	kanji?: string;
 };
-
-const unsplashImage = (photoId: string, width: number) =>
-	`https://images.unsplash.com/${photoId}?auto=format&fit=crop&q=80&w=${width}`;
 
 export const projectsData: Project[] = [
 	{
-		id: "1",
-		title: "POPUTCHIK",
-		category: "E-Commerce Experience",
-		categoryRu: "E-Commerce решение",
-		year: "2025",
-		image: unsplashImage("photo-1618005182384-a83a8bd57fbe", 2564),
-		description:
-			"A futuristic e-commerce platform redefining digital shopping with immersive WebGL product viewers and fluid interactions.",
-		descriptionRu:
-			"Футуристическая платформа электронной коммерции, переосмысляющая цифровые покупки с помощью иммерсивного просмотра продуктов в WebGL и плавных взаимодействий.",
-		techStack: ["React", "Three.js", "Framer Motion", "TailwindCSS"],
-		galleryImages: [
-			unsplashImage("photo-1618005182384-a83a8bd57fbe", 1200),
-			unsplashImage("photo-1600607686527-6fb886090705", 1200),
-			unsplashImage("photo-1558655146-d09347e92766", 1200),
-		],
-	},
-	{
-		id: "2",
-		title: "Image unifier",
-		category: "SaaS Platform",
-		categoryRu: "SaaS-платформа",
-		year: "2024",
-		image: unsplashImage("photo-1550745165-9bc0b252726f", 2000),
-		description:
-			"An intuitive interface for a complex neural network dashboard, turning raw data into visual poetry.",
-		descriptionRu:
-			"Интуитивно понятный интерфейс для сложной панели управления нейронными сетями, превращающий сырые данные в визуальную поэзию.",
-		techStack: ["Next.js", "TypeScript", "D3.js", "Zustand"],
-		galleryImages: [
-			unsplashImage("photo-1550745165-9bc0b252726f", 1200),
-			unsplashImage("photo-1518770660439-4636190af475", 1200),
-		],
-	},
-	{
-		id: "3",
-		title: "Portfolio Nebula",
-		category: "Personal Website",
-		categoryRu: "Личный сайт",
-		year: "2023",
-		image: unsplashImage("photo-1503264116251-35a269479413", 2000),
-		description:
-			"A polished personal portfolio featuring smooth micro-interactions and an animated project showcase.",
-		descriptionRu:
-			"Качественное личное портфолио с плавными микро-взаимодействиями и анимированной витриной проектов.",
-		techStack: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
-		galleryImages: [
-			unsplashImage("photo-1503264116251-35a269479413", 1200),
-			unsplashImage("photo-1498050108023-c5249f4df085", 1200),
-			unsplashImage("photo-1492724441997-5dc865305da7", 1200),
-		],
-	},
-	{
-		id: "4",
-		title: "AR Gallery",
-		category: "Experimental",
-		categoryRu: "Экспериментальный проект",
+		id: "abelotest",
+		title: "ABELOTEST",
+		category: "Web Application",
+		categoryRu: "Веб-приложение",
 		year: "2026",
-		image: unsplashImage("photo-1517249374323-9f7f8a1b0f3b", 2000),
+		image: "/images/paper-ink-wash.jpg",
 		description:
-			"An augmented-reality exhibition platform blending 3D models with real-world spaces for immersive viewing.",
+			"A modern Next.js and TypeScript application built with Zustand state management and Axios API integration. Focused on clean architecture and fast client-side state updates.",
 		descriptionRu:
-			"Выставочная платформа дополненной реальности, объединяющая 3D-модели с реальным пространством для иммерсивного просмотра.",
-		techStack: ["React", "Three.js", "AR.js", "Vite"],
-		galleryImages: [
-			unsplashImage("photo-1517249374323-9f7f8a1b0f3b", 1200),
-			unsplashImage("photo-1527694224016-4e8b5b8b3d2f", 1200),
+			"Современное приложение на Next.js и TypeScript со стейт-менеджментом на Zustand и интеграцией API через Axios. С упором на чистую архитектуру и быстрое обновление состояния.",
+		techStack: ["Next.js", "React", "TypeScript", "Zustand", "Axios"],
+		galleryImages: ["/images/paper-ink-wash.jpg"],
+		githubUrl: "https://github.com/DreamerAI/abelotest",
+		kanji: "試",
+	},
+	{
+		id: "saign",
+		title: "sAIgn",
+		category: "Hackathon · URFUHACK",
+		categoryRu: "Хакатон URFUHACK",
+		year: "2023",
+		image: "/images/paper-ink-wash.jpg",
+		description:
+			"A hackathon web application designed to help people communicate with users who have hearing impairments. Combines webcam capture, QR sharing, and fast async state with React Query and Redux Toolkit.",
+		descriptionRu:
+			"Веб-приложение с хакатона для общения с людьми с нарушениями слуха. Объединяет работу с веб-камерой, обмен по QR-коду и управление состоянием на React Query и Redux Toolkit.",
+		techStack: [
+			"React",
+			"TypeScript",
+			"Redux Toolkit",
+			"React Query",
+			"Webcam",
 		],
+		galleryImages: ["/images/paper-ink-wash.jpg"],
+		githubUrl: "https://github.com/DreamerAI/URFUHACK",
+		kanji: "声",
+	},
+	{
+		id: "weather-me",
+		title: "WEATHER-ME",
+		category: "Multilingual App",
+		categoryRu: "Мультиязычный сервис",
+		year: "2023",
+		image: "/images/paper-ink-wash.jpg",
+		description:
+			"A TypeScript weather app with real-time timezone handling via moment-timezone, Redux Toolkit state management, toast notifications, and full EN/RU localization with i18next.",
+		descriptionRu:
+			"Приложение прогноза погоды на TypeScript с учётом часовых поясов, управлением состоянием через Redux Toolkit, уведомлениями и локализацией на i18next.",
+		techStack: ["React", "TypeScript", "Redux Toolkit", "i18next", "Sass"],
+		galleryImages: ["/images/paper-ink-wash.jpg"],
+		githubUrl: "https://github.com/DreamerAI/Weather-Me",
+		liveUrl: "https://weather-me-gamma.vercel.app",
+		kanji: "空",
+	},
+	{
+		id: "swarmtronics",
+		title: "SWARMTRONICS",
+		category: "Product Landing",
+		categoryRu: "Продуктовый сайт",
+		year: "2022",
+		image: "/images/paper-ink-wash.jpg",
+		description:
+			"An interactive product website featuring Chart.js data visualizations, swipeable sections, smooth Framer Motion transitions, and responsive multi-route navigation.",
+		descriptionRu:
+			"Интерактивный продуктовый сайт с визуализацией данных на Chart.js, свайп-секциями, плавными анимациями Framer Motion и адаптивной навигацией.",
+		techStack: ["React", "Chart.js", "Framer Motion", "React Router"],
+		galleryImages: ["/images/paper-ink-wash.jpg"],
+		githubUrl: "https://github.com/DreamerAI/swarmtronics",
+		liveUrl: "https://swarmtronics.vercel.app",
+		kanji: "機",
+	},
+	{
+		id: "rasema2",
+		title: "RASEMA",
+		category: "Web Interface",
+		categoryRu: "Веб-интерфейс",
+		year: "2023",
+		image: "/images/paper-ink-wash.jpg",
+		description:
+			"A fast React and Vite web project with multilingual i18next support and smooth Framer Motion transitions.",
+		descriptionRu:
+			"Быстрый веб-проект на React и Vite с мультиязычной поддержкой i18next и плавными переходами на Framer Motion.",
+		techStack: ["React", "Vite", "Framer Motion", "i18next"],
+		galleryImages: ["/images/paper-ink-wash.jpg"],
+		githubUrl: "https://github.com/DreamerAI/rasema2",
+		liveUrl: "https://rasema2.vercel.app",
+		kanji: "風",
 	},
 ];

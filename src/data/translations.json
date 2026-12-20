@@ -1,158 +1,128 @@
 {
 	"en": {
-		"nav": {
-			"home": "Home",
-			"about": "About",
-			"journey": "Journey",
-			"work": "Work",
-			"contact": "Contact"
-		},
 		"welcome": {
+			"subtitle": "portfolio",
 			"title1": "Frontend Engineer",
 			"title2": "UI Designer",
 			"title3": "React Specialist"
 		},
 		"about": {
-			"sectionTitle": "About Me //",
-			"role": "Frontend Engineer",
+			"sectionTitle": "About Me",
 			"name": "Aidar Abdykaiymov",
-			"infoTitle": "Info",
 			"sections": {
 				"profile": "Profile",
 				"techStack": "Tech Stack",
 				"languages": "Languages"
 			},
-			"bio": "Frontend Engineer with 4+ years of commercial experience building scalable products, design systems and high-performance web applications. I focus on writing clean code, creating great user experiences and solving complex problems. My journey into frontend actually started because I wanted to build a browser-based Pokémon game! Fun fact: my absolute favorite is",
+			"bio": "I've been building interfaces commercially since January 2023 - mainly with React, Next.js and TypeScript, plus some Vue.js. I built a component library and design system in a monorepo, developed a CRM with a role-based admin panel, and care about performance, testing and readable code. It all started because I wanted to make a browser Pokémon game. My favorite is still",
 			"pokemon": "Tepig",
 			"techLabel": {
-				"frontend": "Frontend",
-				"statemanage": "State Manage",
-				"styling": "Styling",
-				"backend": "Backend",
+				"languagesWeb": "Core",
+				"frameworks": "Frameworks",
+				"statemanage": "State",
+				"styling": "UI & Styling",
+				"apis": "APIs",
+				"testing": "Testing",
 				"tools": "Tools",
-				"testing": "Testing"
+				"aiTools": "AI Tools"
 			},
 			"langLevels": {
 				"native": "Native",
 				"c1": "C1"
 			},
 			"stats": {
-				"experience": "Years of\nExperience",
-				"projects": "Successful\nProjects",
-				"clients": "Clients &\nCompanies",
-				"learning": "Always Learning\nNew Things"
-			},
-			"location": "Based in Moscow"
+				"experience": "Years of\nPractice",
+				"projects": "Shipped\nProjects",
+				"clients": "Teams &\nClients"
+			}
 		},
 		"experience": {
-			"sidebarTitle": "MY JOURNEY SO FAR",
-			"sectionTitle": "// EXPERIENCE",
-			"mainTitle": "PROFESSIONAL EXPERIENCE",
-			"pdfLabel": "VIEW PDF VERSION",
-			"pdfSpin": "VIEW RESUME • VIEW RESUME • ",
-			"freelanceLabel": "AVAILABLE FOR FREELANCE",
-			"freelanceDesc": "Currently exploring new opportunities and open to collaborating on ambitious projects.",
+			"sectionTitle": "EXPERIENCE",
+			"mainTitle": "WORK HISTORY",
+			"pdfLabel": "OPEN PDF",
+			"freelanceDesc": "Happy to join a strong product team or help with a focused freelance project.",
 			"remote": "REMOTE"
 		},
 		"projects": {
-			"sectionTitle": "SELECTED WORKS //",
-			"mainTitle": "FEATURED PROJECTS",
+			"sectionTitle": "SELECTED WORK",
+			"mainTitle": "PROJECTS",
 			"view": "VIEW",
 			"back": "Back",
-			"aboutProject": "About The Project",
-			"technologies": "Technologies",
-			"notFound": "Project not found"
+			"aboutProject": "About",
+			"technologies": "Stack"
 		},
 		"contacts": {
-			"headline": "LET'S BUILD SOMETHING EXTRAORDINARY.",
-			"subheadline": "Whether you need a cutting-edge web application, a seamless user experience, or just want to say hi. My inbox is always open.",
-			"localTime": "LOCAL TIME",
-			"loading": "LOADING...",
-			"getInTouch": ["GET", "IN", "TOUCH"],
-			"sayHi": "SAY HI",
-			"copyright": "DREAMER AI. ALL RIGHTS RESERVED."
+			"headline": "SAY HI, OR SEND A BRIEF.",
+			"subheadline": "If you have an interesting product, need help with a frontend, or just want to talk about interfaces and games - write to me.",
+			"getInTouch": ["LET'S", "TALK"],
+			"copyright": "AIDAR ABDYKAIYMOV."
 		},
 		"metadata": {
 			"title": "Aidar Abdykaiymov | Frontend Engineer & UI Designer",
-			"description": "Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer based in Moscow. Exploring creative web development, high-performance web apps, and modern design."
+			"description": "Aidar Abdykaiymov - web interfaces, React/Next.js, motion, and thoughtful details."
 		}
 	},
 	"ru": {
-		"nav": {
-			"home": "Главная",
-			"about": "Обо мне",
-			"journey": "Путь",
-			"work": "Работы",
-			"contact": "Контакты"
-		},
 		"welcome": {
+			"subtitle": "portfolio",
 			"title1": "Frontend Engineer",
 			"title2": "UI Designer",
 			"title3": "React Specialist"
 		},
 		"about": {
-			"sectionTitle": "Обо мне //",
-			"role": "Фронтенд-разработчик",
+			"sectionTitle": "Обо мне",
 			"name": "Айдар Абдыкайымов",
-			"infoTitle": "Инфо",
 			"sections": {
-				"profile": "Профиль",
-				"techStack": "Стек технологий",
+				"profile": "Кто я",
+				"techStack": "Стек",
 				"languages": "Языки"
 			},
-			"bio": "Фронтенд-инженер с более чем 4 годами коммерческого опыта в создании масштабируемых продуктов, дизайн-систем и высокопроизводительных веб-приложений. Я фокусируюсь на написании чистого кода, создании отличного пользовательского опыта и решении сложных задач. Мой путь во фронтенд начался с желания создать браузерную игру про покемонов! Забавный факт: мой самый любимый покемон —",
+			"bio": "Коммерчески занимаюсь фронтендом с января 2023 года - в основном React, Next.js и TypeScript, есть опыт с Vue.js. Собирал библиотеку компонентов и дизайн-систему в монорепозитории, делал CRM с ролевой админкой, слежу за производительностью, тестами и чистотой кода. А началось всё просто: когда-то я захотел сделать браузерную игру про покемонов. Мой любимый до сих пор -",
 			"pokemon": "Тепиг",
 			"techLabel": {
-				"frontend": "Фронтенд",
-				"statemanage": "Стейт-менедж",
-				"styling": "Стилизация",
-				"backend": "Бэкенд",
+				"languagesWeb": "Основа",
+				"frameworks": "Фреймворки",
+				"statemanage": "Стейт",
+				"styling": "UI и стили",
+				"apis": "API",
+				"testing": "Тесты",
 				"tools": "Инструменты",
-				"testing": "Тестирование"
+				"aiTools": "AI-инструменты"
 			},
 			"langLevels": {
 				"native": "Родной",
 				"c1": "C1"
 			},
 			"stats": {
-				"experience": "Лет\nопыта",
-				"projects": "Успешных\nпроектов",
-				"clients": "Клиентов &\nкомпаний",
-				"learning": "Всегда учусь\nновому"
-			},
-			"location": "В данный момент в Москве"
+				"experience": "Лет\nпрактики",
+				"projects": "Готовых\nпроектов",
+				"clients": "Команд и\nклиентов"
+			}
 		},
 		"experience": {
-			"sidebarTitle": "МОЙ ПУТЬ НА СЕГОДНЯ",
-			"sectionTitle": "// ОПЫТ РАБОТЫ",
-			"mainTitle": "ПРОФЕССИОНАЛЬНЫЙ ОПЫТ",
-			"pdfLabel": "ПРОСМОТР PDF",
-			"pdfSpin": "СМОТРЕТЬ РЕЗЮМЕ • СМОТРЕТЬ РЕЗЮМЕ • ",
-			"freelanceLabel": "ОТКРЫТ К СОТРУДНИЧЕСТВУ",
-			"freelanceDesc": "Сейчас я открыт для новых предложений и готов к сотрудничеству над амбициозными проектами.",
-			"remote": "УДАЛЕННО"
+			"sectionTitle": "ОПЫТ",
+			"mainTitle": "ОПЫТ РАБОТЫ",
+			"pdfLabel": "ОТКРЫТЬ PDF",
+			"freelanceDesc": "Готов присоединиться к сильной команде или помочь с конкретным проектом.",
+			"remote": "УДАЛЁННО"
 		},
 		"projects": {
-			"sectionTitle": "ИЗБРАННЫЕ РАБОТЫ //",
+			"sectionTitle": "ИЗБРАННОЕ",
 			"mainTitle": "ПРОЕКТЫ",
 			"view": "СМОТРЕТЬ",
 			"back": "Назад",
 			"aboutProject": "О проекте",
-			"technologies": "Технологии",
-			"notFound": "Проект не найден"
+			"technologies": "Стек"
 		},
 		"contacts": {
-			"headline": "ДАВАЙТЕ СДЕЛАЕМ ЧТО-ТО КРУТОЕ ВМЕСТЕ.",
-			"subheadline": "Нужен веб-сайт, который реально работает? Или просто хочется поздороваться? Пишите — почта всегда открыта.",
-			"localTime": "МЕСТНОЕ ВРЕМЯ",
-			"loading": "ЗАГРУЗКА...",
-			"getInTouch": ["НАПИШИТЕ", "МНЕ"],
-			"sayHi": "ПРИВЕТ",
-			"copyright": "DREAMER AI. ВСЕ ПРАВА ЗАЩИЩЕНЫ."
+			"headline": "НАПИШИТЕ, ЕСЛИ ЕСТЬ ИДЕЯ.",
+			"subheadline": "Нужна помощь с интерфейсом, есть интересная задача или просто хочется поболтать про веб и игры - пишите, отвечаю сам.",
+			"getInTouch": ["НА", "СВЯЗИ"],
+			"copyright": "АЙДАР АБДЫКАЙЫМОВ."
 		},
 		"metadata": {
-			"title": "Айдар Абдыкайымов | Фронтенд-разработчик и UI-дизайнер",
-			"description": "Портфолио Айдара Абдыкайымова (DreamerAI) - Фронтенд-разработчика и UI/UX дизайнера из Москвы. Креативная веб-разработка, быстрые веб-приложения и современный дизайн."
+			"title": "Айдар Абдыкайымов | Фронтенд-инженер",
+			"description": "Портфолио Айдара Абдыкайымова - интерфейсы, React/Next.js, анимации и внимание к деталям."
 		}
 	}
 }

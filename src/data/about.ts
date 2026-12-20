@@ -4,18 +4,63 @@ export type TechStackGroup = {
 };
 
 export const TECH_STACK: TechStackGroup[] = [
-	{ key: "frontend", items: ["React", "Next.js", "TypeScript", "Vue/Nuxt"] },
+	{
+		key: "languagesWeb",
+		items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"],
+	},
+	{
+		key: "frameworks",
+		items: [
+			"React (17, 18+)",
+			"Next.js (App Router, SSR)",
+			"Vue.js",
+			"Nuxt",
+			"Node.js",
+		],
+	},
 	{
 		key: "statemanage",
-		items: ["Redux", "RTK Query", "MobX", "Zustand", "Effector"],
+		items: ["Redux Toolkit", "Zustand", "Effector", "Patronum", "MobX", "Pinia"],
 	},
-	{ key: "styling", items: ["Tailwind CSS", "Chakra UI", "CSS Modules"] },
-	{ key: "backend", items: ["Node.js", "Express", "REST API/GraphQL"] },
+	{
+		key: "styling",
+		items: [
+			"Tailwind CSS",
+			"SCSS",
+			"CSS Modules",
+			"Chakra UI (v2, v3)",
+			"Framer Motion",
+			"Storybook",
+			"Figma",
+		],
+	},
+	{
+		key: "apis",
+		items: ["REST", "GraphQL", "WebSocket"],
+	},
+	{
+		key: "testing",
+		items: ["Vitest", "Playwright"],
+	},
 	{
 		key: "tools",
-		items: ["Git", "Docker", "Vite", "Figma", "Biome"],
+		items: [
+			"Git",
+			"GitLab",
+			"Docker",
+			"Vite",
+			"Axios",
+			"Ky",
+			"Monorepo",
+			"Jira",
+			"Confluence",
+			"CI/CD",
+		],
 	},
-	{ key: "testing", items: ["Jest", "React Testing Library", "Playwright"] },
+	{
+		key: "aiTools",
+		items: ["Claude", "Cursor", "GitHub Copilot", "Codex"],
+	},
 ];
 
 export const LANGUAGES = [
