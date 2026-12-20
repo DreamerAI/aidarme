@@ -134,12 +134,12 @@ export const AboutInfo = ({ inView }: { inView: boolean }) => {
 							animate={{ opacity: 1, y: 0 }}
 							exit={{ opacity: 0, y: -8 }}
 							transition={{ duration: 0.28, ease: EASE }}
-							className="divide-y divide-paper-300/80 max-w-md"
+							className="grid grid-cols-2 gap-x-8 sm:gap-x-12 w-full"
 						>
 							{LANGUAGES.map((lang) => (
 								<div
 									key={lang.code}
-									className="flex items-baseline justify-between py-4 first:pt-0"
+									className="flex items-baseline justify-between py-4 border-b border-paper-300/80"
 								>
 									<span className="font-koulen text-xl md:text-2xl font-semibold tracking-wide text-ink-900">
 										{lang.code}
