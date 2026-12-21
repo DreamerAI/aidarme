@@ -7,8 +7,9 @@ import {
 	useSpring,
 	useTransform,
 } from "motion/react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
 	EnsoMark,
 	HankoMark,
@@ -18,9 +19,21 @@ import { useLanguage } from "@/context/LanguageContext";
 import { TitleReveal } from "./components/TitleReveal";
 import { PokeballButton } from "./components/PokeballButton";
 
+const BusinessCard3DModal = dynamic(
+	() => import("./components/BusinessCard3DModal"),
+	{ ssr: false },
+);
+
 export const Contacts = () => {
 	const { t } = useLanguage();
 	const sectionRef = useRef<HTMLElement>(null);
+	const [cardOpen, setCardOpen] = useState(false);
+	const [cardLoaded, setCardLoaded] = useState(false);
+
+	const openCard = () => {
+		setCardLoaded(true);
+		setCardOpen(true);
+	};
 
 	const { scrollYProgress } = useScroll({
 		target: sectionRef,
@@ -72,7 +85,7 @@ export const Contacts = () => {
 					className="relative h-full w-full"
 				>
 					<Image
-						src="/images/paper-ink-wash.jpg"
+						src="/images/paper-ink-wash.webp"
 						alt=""
 						fill
 						sizes="100vw"
@@ -83,17 +96,28 @@ export const Contacts = () => {
 
 			<div className="relative z-10 flex flex-col md:flex-row justify-between items-start gap-10">
 				<div className="max-w-md">
-					<div className="mb-3 flex items-center gap-3 font-mono text-[0.65rem] tracking-[0.16em] uppercase text-wash-200">
+					<div className="mb-3 flex items-center gap-3 font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-wash-200">
 						<span>SHEET 04 - CONTACT</span>
 						<HankoMark label="縁" className="h-5 w-5 text-[0.58rem]" />
 					</div>
 					<h3 className="font-koulen text-xl md:text-3xl leading-[1.15] font-semibold mb-4 tracking-[-0.01em]">
 						{t("contacts.headline")}
 					</h3>
-					<p className="font-inter text-ink-700 text-sm md:text-base leading-relaxed">
+					<p className="font-inter text-ink-700 text-[0.95rem] md:text-[1rem] leading-[1.68]">
 						{t("contacts.subheadline")}
 					</p>
 				</div>
+
+				<button
+					type="button"
+					onClick={openCard}
+					className="group inline-flex items-center gap-3 border border-ink-900/25 bg-paper-200/70 px-5 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] uppercase text-ink-900 transition-colors duration-300 hover:bg-ink-900 hover:text-paper-100 hover:border-ink-900 cursor-pointer shrink-0"
+				>
+					<span>{t("contacts.cardButton")}</span>
+					<span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+						↗
+					</span>
+				</button>
 			</div>
 
 			<div className="relative z-10 flex flex-col items-center justify-center flex-1 my-20">
@@ -122,10 +146,17 @@ export const Contacts = () => {
 					))}
 				</div>
 
-				<div className="font-inter text-[0.6rem] md:text-xs font-semibold tracking-widest text-wash-200 uppercase">
+				<div className="font-inter text-[0.6875rem] md:text-xs font-semibold tracking-widest text-wash-200 uppercase">
 					© {new Date().getFullYear()} {t("contacts.copyright")}
 				</div>
 			</div>
+
+			{cardLoaded && (
+				<BusinessCard3DModal
+					open={cardOpen}
+					onClose={() => setCardOpen(false)}
+				/>
+			)}
 		</section>
 	);
 };

@@ -55,6 +55,7 @@
 			"headline": "SAY HI, OR SEND A BRIEF.",
 			"subheadline": "If you have an interesting product, need help with a frontend, or just want to talk about interfaces and games - write to me.",
 			"getInTouch": ["LET'S", "TALK"],
+			"cardButton": "3D Business Card",
 			"copyright": "AIDAR ABDYKAIYMOV."
 		},
 		"metadata": {
@@ -118,6 +119,7 @@
 			"headline": "НАПИШИТЕ, ЕСЛИ ЕСТЬ ИДЕЯ.",
 			"subheadline": "Нужна помощь с интерфейсом, есть интересная задача или просто хочется поболтать про веб и игры - пишите, отвечаю сам.",
 			"getInTouch": ["НА", "СВЯЗИ"],
+			"cardButton": "3D визитка",
 			"copyright": "АЙДАР АБДЫКАЙЫМОВ."
 		},
 		"metadata": {

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin "tailwindcss-animate";
 
 html {
 	background-color: var(--color-ink-900);
@@ -13,7 +12,6 @@ body {
 	--font-koulen: var(--font-display), sans-serif;
 	--font-inter: var(--font-inter), sans-serif;
 	--font-mono: var(--font-ibm-plex-mono), monospace;
-	--font-press-start: var(--font-press-start), monospace;
 }
 
 @theme {

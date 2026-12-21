@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useState } from "react";
 import { EnsoMark, HankoMark } from "@/components/UI/Effects/MangaAccents";
 import { TransitionLink } from "@/components/utils/TransitionLinks";
@@ -31,36 +32,42 @@ const LeftPageFace = ({
 	const category = language === "ru" ? project.categoryRu : project.category;
 
 	return (
-		<div className="relative flex h-full w-full flex-col justify-between p-7 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-paper-300 bg-paper-200 overflow-hidden">
-			<EnsoMark className="pointer-events-none absolute -right-8 -bottom-8 w-44 h-44 text-ink-900/8" />
+		<div className="relative flex h-full w-full flex-col justify-between p-7 sm:p-9 lg:p-10 border-b lg:border-b-0 lg:border-r border-paper-300 bg-paper-200 overflow-hidden">
+			<EnsoMark className="pointer-events-none absolute -right-8 -bottom-8 w-40 h-40 text-ink-900/8" />
 
 			<div className="relative z-10 flex items-center justify-between font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-wash-200">
 				<span>NO. {String(index + 1).padStart(2, "0")}</span>
 				<span>{project.year}</span>
 			</div>
 
-			<div className="relative z-10 my-8">
-				<span className="block font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-accent-orange mb-3">
-					{category}
-				</span>
-				<h3
-					className="font-koulen text-[clamp(1.7rem,3.2vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.01em] uppercase text-ink-900"
-					style={
-						enableViewTransition
-							? { viewTransitionName: `project-title-${project.id}` }
-							: undefined
-					}
-				>
-					{project.title}
-				</h3>
+			<div className="relative z-10 my-5 w-full aspect-16/10 overflow-hidden border border-ink-900/15 bg-ink-900">
+				<Image
+					src={project.image}
+					alt={project.title}
+					fill
+					sizes="(max-width: 1024px) 90vw, 46vw"
+					className="object-cover"
+				/>
 			</div>
 
-			<div className="relative z-10 flex items-center justify-between">
-				<span className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-wash-200">
-					GitHub Archive
-				</span>
+			<div className="relative z-10 flex items-end justify-between gap-4">
+				<div>
+					<span className="block font-mono text-[0.6875rem] tracking-[0.14em] uppercase text-accent-orange mb-1.5">
+						{category}
+					</span>
+					<h3
+						className="font-koulen text-[clamp(1.45rem,2.6vw,2.15rem)] leading-[1.06] font-semibold tracking-[-0.01em] uppercase text-ink-900"
+						style={
+							enableViewTransition
+								? { viewTransitionName: `project-title-${project.id}` }
+								: undefined
+						}
+					>
+						{project.title}
+					</h3>
+				</div>
 				<span
-					className="font-koulen text-2xl text-ink-900/25 select-none"
+					className="font-koulen text-2xl text-ink-900/25 select-none shrink-0"
 					aria-hidden="true"
 				>
 					{project.kanji ?? "作"}
@@ -215,7 +222,7 @@ export const Projects = () => {
 
 			<div className="relative mx-auto w-full max-w-6xl">
 				<div
-					className="hidden lg:block relative w-full h-[460px] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.6)]"
+					className="hidden lg:block relative w-full h-[500px] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.6)]"
 					style={{ perspective: "2200px" }}
 				>
 					<div className="grid h-full w-full grid-cols-2 border border-ink-900/20 bg-paper-100 text-ink-900">

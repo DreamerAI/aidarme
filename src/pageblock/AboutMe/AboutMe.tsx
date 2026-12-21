@@ -2,6 +2,7 @@
 
 import {
 	motion,
+	useInView,
 	useMotionTemplate,
 	useMotionValue,
 	useScroll,
@@ -11,7 +12,6 @@ import {
 import Image from "next/image";
 import type React from "react";
 import { useRef } from "react";
-import { useInView } from "react-intersection-observer";
 import { useLanguage } from "@/context/LanguageContext";
 import {
 	HankoMark,
@@ -52,14 +52,10 @@ const itemFadeUp = {
 
 export const AboutMe = () => {
 	const { t } = useLanguage();
-	const [headerRef, headerInView] = useInView({
-		triggerOnce: true,
-		threshold: 0.2,
-	});
-	const [bodyRef, bodyInView] = useInView({
-		triggerOnce: true,
-		threshold: 0.08,
-	});
+	const headerRef = useRef<HTMLDivElement>(null);
+	const bodyRef = useRef<HTMLDivElement>(null);
+	const headerInView = useInView(headerRef, { once: true, amount: 0.2 });
+	const bodyInView = useInView(bodyRef, { once: true, amount: 0.08 });
 
 	const sectionRef = useRef<HTMLElement>(null);
 	const { scrollYProgress } = useScroll({
@@ -174,7 +170,7 @@ export const AboutMe = () => {
 								style={{ originY: 0 }}
 							/>
 							<Image
-								src="/images/aidar.png"
+								src="/images/aidar.webp"
 								alt={t("about.name")}
 								fill
 								className="object-cover"

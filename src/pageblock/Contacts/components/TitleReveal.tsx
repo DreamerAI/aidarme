@@ -7,24 +7,23 @@ import { useLanguage } from "@/context/LanguageContext";
 export const TitleReveal = () => {
 	const ref = useRef<HTMLHeadingElement>(null);
 	const inView = useInView(ref, { once: true, margin: "0px 0px -100px 0px" });
-	const { tList, language } = useLanguage();
-	const isRussian = language === "ru";
+	const { tList } = useLanguage();
 
 	return (
 		<h2
 			ref={ref}
-			className={`max-w-[92vw] font-press-start text-center leading-none tracking-tighter mb-8 text-ink-900 flex justify-center ${isRussian ? "w-full flex-col items-center gap-y-[0.08em] text-[clamp(2.4rem,12vw,6rem)] sm:text-[clamp(4rem,16vw,6rem)]" : "flex-wrap gap-x-[0.2em] text-[clamp(3rem,14vw,6rem)] sm:text-[clamp(4rem,16vw,6rem)]"}`}
+			className="max-w-[92vw] font-koulen font-semibold uppercase text-center leading-[1.02] tracking-[-0.02em] mb-10 text-ink-900 flex flex-wrap justify-center gap-x-[0.28em] text-[clamp(2.2rem,7.5vw,5rem)]"
 		>
 			{tList("contacts.getInTouch").map((word, i) => (
 				<span key={`${word}-${i}`} className="overflow-hidden inline-block">
 					<motion.span
-						className="inline-block font-press-start"
+						className="inline-block"
 						initial={{ y: "110%" }}
 						animate={inView ? { y: "0%" } : { y: "110%" }}
 						transition={{
-							duration: 1.0,
-							delay: i * 0.15,
-							ease: [0.76, 0, 0.24, 1],
+							duration: 0.9,
+							delay: i * 0.14,
+							ease: [0.22, 1, 0.36, 1],
 						}}
 					>
 						{word}

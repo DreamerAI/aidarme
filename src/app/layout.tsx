@@ -1,11 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import {
-	IBM_Plex_Mono,
-	Onest,
-	Press_Start_2P,
-	Unbounded,
-} from "next/font/google";
+import { IBM_Plex_Mono, Onest, Unbounded } from "next/font/google";
 import { GrainOverlay } from "@/components/GrainOverlay/GrainOverlay";
 import { SmoothScrollLayout } from "@/layout/SmoothScrollLayout";
 import { ViewTransitions } from "next-view-transitions";
@@ -28,13 +23,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 	subsets: ["latin", "cyrillic"],
 	variable: "--font-ibm-plex-mono",
 });
-const pressStart2P = Press_Start_2P({
-	weight: "400",
-	subsets: ["latin", "cyrillic"],
-	variable: "--font-press-start",
-});
 
 export const metadata: Metadata = {
+	metadataBase: new URL("https://aidarme.vercel.app"),
 	title: {
 		default: "Aidar Abdykaiymov | Frontend Engineer & UI Designer",
 		template: "%s | Aidar Abdykaiymov",
@@ -59,17 +50,26 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		locale: "en_US",
-		url: "https://github.com/DreamerAI",
+		url: "https://aidarme.vercel.app",
 		title: "Aidar Abdykaiymov | Frontend Engineer & UI Designer",
 		description:
 			"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer.",
 		siteName: "Aidar Abdykaiymov Portfolio",
+		images: [
+			{
+				url: "/og-image.png",
+				width: 1200,
+				height: 630,
+				alt: "Aidar Abdykaiymov - portfolio",
+			},
+		],
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: "Aidar Abdykaiymov | Frontend Engineer",
 		description:
 			"Portfolio of Aidar Abdykaiymov (DreamerAI) - Frontend Engineer and UI/UX Designer.",
+		images: ["/og-image.png"],
 	},
 };
 
@@ -82,7 +82,7 @@ export default function RootLayout({
 		<ViewTransitions>
 			<html
 				lang="en"
-				className={`${display.variable} ${inter.variable} ${ibmPlexMono.variable} ${pressStart2P.variable}`}
+				className={`${display.variable} ${inter.variable} ${ibmPlexMono.variable}`}
 			>
 				<body className="font-koulen">
 					<LanguageProvider>

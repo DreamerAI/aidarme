@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Image from "next/image";
 import { Link } from "next-view-transitions";
 import {
 	EnsoMark,
@@ -80,6 +81,22 @@ export default function ProjectPageClient({ project }: Props) {
 					>
 						{project.title}
 					</h1>
+				</motion.div>
+
+				<motion.div
+					initial={{ opacity: 0, y: 18 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
+					className="relative z-10 mt-10 aspect-16/10 w-full overflow-hidden border border-ink-900/15 bg-ink-900"
+				>
+					<Image
+						src={project.image}
+						alt={project.title}
+						fill
+						priority
+						sizes="(max-width: 1024px) 100vw, 1100px"
+						className="object-cover"
+					/>
 				</motion.div>
 
 				<div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 py-12 md:py-16">
