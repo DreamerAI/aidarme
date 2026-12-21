@@ -9,12 +9,10 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { LanguageSelector } from "@/components/UI/Navigation/LanguageSelector";
 
 const inter = Onest({
-	weight: ["400", "500", "600", "700"],
 	subsets: ["latin", "cyrillic"],
 	variable: "--font-inter",
 });
 const display = Unbounded({
-	weight: ["400", "500", "600", "700", "800"],
 	subsets: ["latin", "cyrillic"],
 	variable: "--font-display",
 });
