@@ -53,6 +53,9 @@ export const metadata: Metadata = {
 	],
 	authors: [{ name: "Aidar Abdykaiymov" }],
 	creator: "Aidar Abdykaiymov",
+	icons: {
+		icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+	},
 	openGraph: {
 		type: "website",
 		locale: "en_US",

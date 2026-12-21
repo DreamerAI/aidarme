@@ -364,7 +364,7 @@ export const Projects = () => {
 						disabled={Boolean(turn)}
 						className="py-1.5 text-paper-100 hover:text-accent-orange disabled:opacity-40 transition-colors cursor-pointer"
 					>
-						← {language === "ru" ? "Предыдущая стр." : "Prev page"}
+						← {language === "ru" ? "Пред" : "Prev"}
 					</button>
 
 					<div className="flex items-center gap-2">
@@ -395,7 +395,7 @@ export const Projects = () => {
 						disabled={Boolean(turn)}
 						className="py-1.5 text-paper-100 hover:text-accent-orange disabled:opacity-40 transition-colors cursor-pointer"
 					>
-						{language === "ru" ? "Следующая стр." : "Next page"} →
+						{language === "ru" ? "След" : "Next"} →
 					</button>
 				</div>
 			</div>
